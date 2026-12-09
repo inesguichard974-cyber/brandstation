@@ -1,650 +1,545 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brand Station — Le Labyrinthe En-Champ-Thé</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Labyrinthe En-Champ-Thé — Brand Station</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
 
-  <!-- Polices officielles : DM Serif Display & Jost -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Polices de la charte : DM Serif Display & Jost -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --green-main: #053716;
-      --green-deep: #03240E;
-      --green-soft: rgba(5, 55, 22, 0.06);
-      --green-btn: #00782A;
-      --light-main: #EDF0EA;
-      --white: #FFFFFF;
-      --gold: #C5A059;
-      --gold-light: #D7BE85;
-      --gold-dark: #8A7434;
-      --ink: #1A241F;
-      --ink-muted: #4E5B53;
-      --border: rgba(5, 55, 22, 0.1);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --font-serif: 'DM Serif Display', Georgia, serif;
-      --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    <style>
+        :root {
+            --color-foret: #053716;
+            --color-foret-light: #0d5224;
+            --color-or: #C5A059;
+            --color-or-light: #D7BE85;
+            --color-brume: #F5F2EB;
+            --color-encre: #1A241F;
+            --color-text-muted: #4C5750;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-bg-hover: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.85);
+            --bg-leaf: url('fond-motif.png');
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--light-main);
-      color: var(--ink);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
+        body {
+            font-family: 'Jost', sans-serif;
+            margin: 0;
+            background-color: var(--color-brume);
+            color: var(--color-encre);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-    /* ÉCRAN DE CONNEXION */
-    .login-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 55, 22, 0.94);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-    }
+        /* Arrière-plan texturé très léger + halos de brume (comme sur enchampthe.com) */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 12% 28%, rgba(5, 55, 22, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 88% 72%, rgba(197, 160, 89, 0.11) 0%, transparent 48%),
+                var(--bg-leaf);
+            background-size: cover, cover, 420px;
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    .login-box {
-      background: var(--white);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      border-radius: var(--radius-lg);
-      padding: 40px 36px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-    }
+        /* Animations d'entrée douces */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    .login-kicker {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--gold-dark);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 6px;
-    }
+        @keyframes mistFloat {
+            0%, 100% { transform: scale(1) translateY(0px); }
+            50% { transform: scale(1.03) translateY(-6px); }
+        }
 
-    .login-box h2 {
-      font-family: var(--font-serif);
-      color: var(--green-main);
-      font-size: 30px;
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
+        /* Masquer le contenu principal avant authentification */
+        #main-content {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
 
-    .login-box p {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
+        /* En-tête immersif avec transparence et motif d'étiquettes */
+        header {
+            width: 100%;
+            padding: 58px 20px 96px 20px;
+            background-color: var(--color-foret);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.18) 0%, transparent 65%),
+                linear-gradient(180deg, rgba(5, 55, 22, 0.82) 0%, rgba(3, 36, 14, 0.94) 100%),
+                var(--bg-leaf);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
 
-    .login-box input[type="password"] {
-      width: 100%;
-      padding: 13px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      margin-bottom: 16px;
-      background: var(--light-main);
-      color: var(--ink);
-      outline: none;
-      font-family: var(--font-sans);
-      transition: border-color 0.2s, background-color 0.2s;
-    }
+        /* Halo subtil animé derrière le logo */
+        header::after {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.16) 0%, transparent 70%);
+            top: -80px;
+            pointer-events: none;
+            animation: mistFloat 7s ease-in-out infinite;
+        }
 
-    .login-box input[type="password"]:focus {
-      border-color: var(--green-main);
-      background: var(--white);
-    }
+        .logo-main {
+            width: 112px;
+            height: auto;
+            margin-bottom: 16px;
+            filter: brightness(0) invert(1);
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.7s ease both;
+        }
 
-    .login-box button {
-      width: 100%;
-      padding: 13px 20px;
-      background: var(--green-main);
-      border: none;
-      color: var(--white);
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
+        h1 {
+            color: #FFFFFF;
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: clamp(32px, 4vw, 42px);
+            font-weight: 400;
+            margin: 0;
+            letter-spacing: 0.01em;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.7s ease 0.08s both;
+        }
 
-    .login-box button:hover {
-      background: var(--green-deep);
-      transform: translateY(-1px);
-    }
+        .subtitle {
+            color: var(--color-or-light);
+            font-size: 13px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 0.7s ease 0.16s both;
+        }
 
-    .login-error {
-      color: #B81D22;
-      font-size: 13px;
-      margin-top: 12px;
-      display: none;
-    }
+        /* Grille de navigation */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: -50px;
+            z-index: 10;
+            padding-bottom: 72px;
+        }
 
-    /* CONTENU PRINCIPAL */
-    #main-content {
-      display: none;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+        /* Cartes effet verre dépoli (Glassmorphism) inspirées du site */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                0 10px 30px rgba(5, 55, 22, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.35s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--color-encre);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 36px 24px 72px;
-    }
+        /* Apparition en cascade fluide */
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.10s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.20s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.30s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.40s; }
+        .card:nth-child(9) { animation-delay: 0.45s; }
 
-    /* BANDEAU D'EN-TÊTE ÉPURÉ AVEC POINTE DE VERT */
-    .hub-header {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px 36px;
-      margin-bottom: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-      position: relative;
-      overflow: hidden;
-    }
+        /* Reflet lumineux au survol */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      position: relative;
-      z-index: 2;
-    }
+        .card:hover::before {
+            left: 150%;
+        }
 
-    .logo-badge {
-      width: 72px;
-      height: 72px;
-      border-radius: 14px;
-      background: var(--green-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      flex-shrink: 0;
-    }
+        .card:hover {
+            transform: translateY(-6px);
+            background: var(--glass-bg-hover);
+            border-color: rgba(197, 160, 89, 0.65);
+            box-shadow: 0 18px 36px rgba(5, 55, 22, 0.12);
+        }
 
-    .logo-badge img {
-      width: 100%;
-      height: auto;
-      filter: brightness(0) invert(1);
-    }
+        /* Carte mise en avant (Charte Graphique) en verre vert translucide */
+        .card.featured {
+            background: rgba(5, 55, 22, 0.88);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            color: #FFFFFF;
+            box-shadow: 0 14px 32px rgba(5, 55, 22, 0.18);
+        }
 
-    .kicker {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--gold-dark);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 4px;
-    }
+        .card.featured:hover {
+            background: rgba(5, 55, 22, 0.96);
+            border-color: var(--color-or);
+        }
 
-    h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 400;
-      color: var(--green-main);
-      line-height: 1.15;
-    }
+        .card-icon {
+            width: 62px;
+            height: 62px;
+            background: rgba(245, 242, 235, 0.85);
+            border: 1px solid rgba(5, 55, 22, 0.08);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+        }
 
-    .header-desc {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
+        .card:hover .card-icon {
+            background: var(--color-foret);
+            color: #FFFFFF;
+            transform: scale(1.08) rotate(-3deg);
+        }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      position: relative;
-      z-index: 2;
-    }
+        .card.featured .card-icon {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(197, 160, 89, 0.35);
+        }
 
-    .btn-logout {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+        .card.featured:hover .card-icon {
+            background: var(--color-or);
+            color: var(--color-foret);
+        }
 
-    .btn-logout:hover {
-      border-color: var(--green-main);
-      color: var(--green-main);
-    }
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--color-foret);
+            letter-spacing: 0.01em;
+        }
 
-    /* FIL DU LABYRINTHE DÉCORATIF */
-    .header-thread {
-      position: absolute;
-      right: 0;
-      top: 0;
-      height: 100%;
-      width: 260px;
-      pointer-events: none;
-      opacity: 0.55;
-    }
+        .card.featured h3 {
+            color: #FFFFFF;
+        }
 
-    /* TITRES DE SECTIONS */
-    .section-group {
-      margin-bottom: 40px;
-    }
+        .card p {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin: 0 0 22px 0;
+            font-weight: 400;
+        }
 
-    .group-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--ink-muted);
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+        .card.featured p {
+            color: rgba(255, 255, 255, 0.86);
+        }
 
-    .group-title::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: rgba(5, 55, 22, 0.1);
-    }
+        .badge {
+            margin-top: auto;
+            border: 1px solid rgba(197, 160, 89, 0.6);
+            color: var(--color-foret);
+            background-color: rgba(197, 160, 89, 0.14);
+            padding: 5px 15px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
 
-    /* GRILLE DES CARTES */
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 20px;
-    }
+        .card:hover .badge {
+            background-color: var(--color-foret);
+            color: #FFFFFF;
+            border-color: var(--color-foret);
+        }
 
-    .card {
-      background: var(--white);
-      border-radius: var(--radius-md);
-      padding: 26px 24px;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-    }
+        .card.featured .badge {
+            background-color: rgba(197, 160, 89, 0.22);
+            color: var(--color-or-light);
+            border-color: var(--color-or);
+        }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--green-main);
-      box-shadow: 0 10px 24px rgba(5, 55, 22, 0.07);
-    }
+        .card.featured:hover .badge {
+            background-color: var(--color-or);
+            color: var(--color-foret);
+        }
 
-    /* CARTE MISE EN AVANT (CHARTE GRAPHIQUE) */
-    .card.featured {
-      background: var(--green-main);
-      color: var(--white);
-      border-color: var(--green-main);
-    }
+        /* Fenêtre de connexion (Modal effet verre givré) */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 55, 22, 0.88);
+            background-image: linear-gradient(rgba(5, 55, 22, 0.84), rgba(3, 36, 14, 0.94)), var(--bg-leaf);
+            background-size: cover;
+            background-position: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
 
-    .card.featured:hover {
-      border-color: var(--gold);
-      box-shadow: 0 12px 28px rgba(5, 55, 22, 0.18);
-    }
+        .login-box {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            border-radius: 16px;
+            padding: 42px 36px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+            animation: fadeUp 0.5s ease both;
+        }
 
-    .card-top-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
+        .login-box h2 {
+            font-family: 'DM Serif Display', Georgia, serif;
+            color: var(--color-foret);
+            font-size: 32px;
+            font-weight: 400;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
 
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--green-soft);
-      color: var(--green-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-    }
+        .login-box p {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            margin-bottom: 24px;
+        }
 
-    .card:hover .icon-box {
-      background: var(--green-main);
-      color: var(--white);
-    }
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid rgba(5, 55, 22, 0.15);
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 16px;
+            background: rgba(245, 242, 235, 0.7);
+            color: var(--color-encre);
+            outline: none;
+            font-family: 'Jost', sans-serif;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
 
-    .card.featured .icon-box {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--gold-light);
-    }
+        .login-box input[type="password"]:focus {
+            border-color: var(--color-foret);
+            background: #FFFFFF;
+        }
 
-    .card.featured:hover .icon-box {
-      background: var(--gold);
-      color: var(--green-deep);
-    }
+        .login-box button {
+            width: 100%;
+            padding: 13px;
+            background: var(--color-foret);
+            border: none;
+            color: #FFFFFF;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    .pill-badge {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--light-main);
-      color: var(--green-main);
-    }
+        .login-box button:hover {
+            background: var(--color-foret-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(5, 55, 22, 0.25);
+        }
 
-    .card.featured .pill-badge {
-      background: rgba(197, 160, 89, 0.2);
-      color: var(--gold-light);
-      border: 1px solid rgba(197, 160, 89, 0.4);
-    }
-
-    .card h3 {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 400;
-      color: var(--green-main);
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-
-    .card.featured h3 {
-      color: var(--white);
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-
-    .card.featured p {
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .card-link-hint {
-      margin-top: auto;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--green-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card.featured .card-link-hint {
-      color: var(--gold-light);
-    }
-
-    /* PIED DE PAGE */
-    .hub-footer {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(5, 55, 22, 0.1);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    @media (max-width: 640px) {
-      .hub-header {
-        padding: 24px 20px;
-      }
-      .header-left {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+        .login-error {
+            color: #B81D22;
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- FENÊTRE D'AUTHENTIFICATION -->
-  <div id="login-overlay" class="login-overlay">
-    <div class="login-box">
-      <span class="login-kicker">Espace interne</span>
-      <h2>Brand Station</h2>
-      <p>Le Labyrinthe En-Champ-Thé · Veuillez saisir le mot de passe</p>
-      <form onsubmit="verifierMotDePasse(event)">
-        <input type="password" id="password-input" placeholder="Mot de passe" required autocomplete="current-password" />
-        <button type="submit">Accéder à l'espace</button>
-      </form>
-      <div id="login-error" class="login-error">Mot de passe incorrect</div>
+    <!-- Fenêtre d'authentification -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-box">
+            <h2>Brand Station</h2>
+            <p>Accès réservé — Veuillez saisir le mot de passe</p>
+            <form onsubmit="verifierMotDePasse(event)">
+                <input type="password" id="password-input" placeholder="Mot de passe" required autocomplete="current-password">
+                <button type="submit">Se connecter</button>
+            </form>
+            <div id="login-error" class="login-error">Mot de passe incorrect</div>
+        </div>
     </div>
-  </div>
 
-  <!-- CONTENU PROTÉGÉ -->
-  <div id="main-content">
-    <div class="container">
+    <!-- Contenu protégé -->
+    <div id="main-content">
+        <header>
+            <img src="logo-labyrinthe.png" alt="Le Labyrinthe En-Champ-Thé" class="logo-main">
+            <h1>Brand Station</h1>
+            <div class="subtitle">Le Labyrinthe En-Champ-Thé · Hauts de Grand-Coude</div>
+        </header>
 
-      <!-- EN-TÊTE -->
-      <header class="hub-header">
-        <svg class="header-thread" viewBox="0 0 260 140" fill="none" aria-hidden="true">
-          <path d="M260 25 H150 Q135 25 135 40 V85 Q135 100 120 100 H40" stroke="#C5A059" stroke-width="1.8" />
-        </svg>
-
-        <div class="header-left">
-          <div class="logo-badge">
-            <img src="logo-labyrinthe.png" alt="Le Labyrinthe En-Champ-Thé" />
-          </div>
-          <div>
-            <span class="kicker">Hauts de Grand-Coude · La Réunion</span>
-            <h1>Brand Station · Le Labyrinthe En-Champ-Thé</h1>
-            <p class="header-desc">Charte graphique, générateurs d'étiquettes et outils opérationnels de la maison.</p>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <button type="button" class="btn-logout" onclick="deconnexion()">Verrouiller</button>
-        </div>
-      </header>
-
-      <!-- GROUPE 1 : IDENTITÉ & COMMUNICATION -->
-      <section class="section-group">
-        <div class="group-title">Identité visuelle &amp; communication</div>
         <div class="hub-grid">
+            <a href="charte.html" class="card featured">
+                <div class="card-icon">🌿</div>
+                <h3>Charte graphique &amp; Brief IA</h3>
+                <p>Socle visuel officiel, 3 registres (Structuré, Sensible, Péi), typographies et brief IA prêt à copier.</p>
+                <div class="badge">Charte officielle</div>
+            </a>
 
-          <a href="charte.html" class="card featured">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              </div>
-              <span class="pill-badge">Référence</span>
-            </div>
-            <h3>Charte graphique &amp; Brief IA</h3>
-            <p>Socle visuel officiel, 3 registres (Structuré, Sensible, Péi), typographies et brief prêt à copier.</p>
-            <span class="card-link-hint">Ouvrir la charte →</span>
-          </a>
+            <a href="studio-labels.html" class="card">
+                <div class="card-icon">🏷️</div>
+                <h3>Étiquettes présentoir Dosettes</h3>
+                <p>Générateur pour le présentoir à dosettes. Gestion du logo et des motifs.</p>
+                <div class="badge">Actif</div>
+            </a>
 
-          <a href="visual-grid.html" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              </div>
-              <span class="pill-badge">Registre Sensible</span>
-            </div>
-            <h3>Grille Instagram</h3>
-            <p>Prévisualisation de l'harmonie du feed et de la cohérence visuelle avant publication.</p>
-            <span class="card-link-hint">Prévisualiser →</span>
-          </a>
+            <a href="price.html" class="card">
+                <div class="card-icon">💰</div>
+                <h3>Étiquettes Prix</h3>
+                <p>Format 30x70mm pour la boutique. Calcul automatique du prix au kilo.</p>
+                <div class="badge">Actif</div>
+            </a>
 
-          <a href="color.html" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-              </div>
-              <span class="pill-badge">28 parfums</span>
-            </div>
-            <h3>Nuancier Étiquettes Produits</h3>
-            <p>Codes couleurs spécifiques des sachets et gammes (thés blancs, verts, noirs et grands crus).</p>
-            <span class="card-link-hint">Consulter les codes →</span>
-          </a>
+            <a href="color.html" class="card">
+                <div class="card-icon">🎨</div>
+                <h3>Nuancier Étiquettes Produits</h3>
+                <p>Codes couleurs des 28 parfums d'étiquettes (thés blancs, verts, noirs et grands crus).</p>
+                <div class="badge">Produits</div>
+            </a>
 
+            <a href="visual-grid.html" class="card">
+                <div class="card-icon">📱</div>
+                <h3>Grille Instagram</h3>
+                <p>Prévisualisation du feed et de la cohérence visuelle.</p>
+                <div class="badge">Actif</div>
+            </a>
+
+            <a href="petits-sables.html" class="card">
+                <div class="card-icon">🍪</div>
+                <h3>Sachets 1 sablé</h3>
+                <p>Étiquettes d'emballage pour 1 sablé.</p>
+                <div class="badge">Actif</div>
+            </a>
+
+            <a href="https://capable-moonbeam-5258a4.netlify.app/" target="_blank" rel="noopener" class="card">
+                <div class="card-icon">🎟️</div>
+                <h3>Billets d'entrée</h3>
+                <p>Pour créer ou valider des entrées gratuites.</p>
+                <div class="badge">Actif</div>
+            </a>
+
+            <a href="https://labyrinthe-en-champ-the.github.io/orga-2026/" target="_blank" rel="noopener" class="card">
+                <div class="card-icon">📅</div>
+                <h3>Organisation 2026</h3>
+                <p>Outil d'organisation et de planification pour l'année 2026.</p>
+                <div class="badge">Actif</div>
+            </a>
+
+            <a href="https://inesguichard974-cyber.github.io/mon-site-revendeurs/" target="_blank" rel="noopener" class="card">
+                <div class="card-icon">🏬</div>
+                <h3>Espace Revendeurs</h3>
+                <p>Gestion et informations dédiées au réseau de revendeurs.</p>
+                <div class="badge">Actif</div>
+            </a>
         </div>
-      </section>
-
-      <!-- GROUPE 2 : STUDIO D'ÉTIQUETAGE & BOUTIQUE -->
-      <section class="section-group">
-        <div class="group-title">Studio d'étiquetage &amp; boutique</div>
-        <div class="hub-grid">
-
-          <a href="studio-labels.html" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-              </div>
-              <span class="pill-badge">Impression</span>
-            </div>
-            <h3>Présentoir Dosettes</h3>
-            <p>Générateur d'étiquettes pour le présentoir à dosettes avec gestion du logo et des motifs.</p>
-            <span class="card-link-hint">Lancer l'outil →</span>
-          </a>
-
-          <a href="price.html" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <span class="pill-badge">30 × 70 mm</span>
-            </div>
-            <h3>Étiquettes Prix</h3>
-            <p>Édition au format boutique 30 × 70 mm avec calcul automatique du prix au kilogramme.</p>
-            <span class="card-link-hint">Créer des prix →</span>
-          </a>
-
-          <a href="petits-sables.html" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </div>
-              <span class="pill-badge">Emballage</span>
-            </div>
-            <h3>Sachets 1 sablé</h3>
-            <p>Générateur d'étiquettes dédiées au conditionnement individuel des sablés artisanaux.</p>
-            <span class="card-link-hint">Ouvrir →</span>
-          </a>
-
-        </div>
-      </section>
-
-      <!-- GROUPE 3 : EXPLOITATION & RÉSEAU PRO -->
-      <section class="section-group">
-        <div class="group-title">Exploitation &amp; réseau professionnel</div>
-        <div class="hub-grid">
-
-          <a href="https://capable-moonbeam-5258a4.netlify.app/" target="_blank" rel="noopener" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-              </div>
-              <span class="pill-badge">Accueil</span>
-            </div>
-            <h3>Billets d'entrée</h3>
-            <p>Création et validation des invitations et entrées gratuites pour les visiteurs.</p>
-            <span class="card-link-hint">Ouvrir l'application ↗</span>
-          </a>
-
-          <a href="https://labyrinthe-en-champ-the.github.io/orga-2026/" target="_blank" rel="noopener" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              </div>
-              <span class="pill-badge">Équipe</span>
-            </div>
-            <h3>Organisation 2026</h3>
-            <p>Outil interne d'organisation, suivi de projets et planification de l'année 2026.</p>
-            <span class="card-link-hint">Ouvrir le planning ↗</span>
-          </a>
-
-          <a href="https://inesguichard974-cyber.github.io/mon-site-revendeurs/" target="_blank" rel="noopener" class="card">
-            <div class="card-top-row">
-              <div class="icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-              </div>
-              <span class="pill-badge">B2B</span>
-            </div>
-            <h3>Espace Revendeurs</h3>
-            <p>Portail de gestion, tarifs et informations dédiées au réseau de boutiques partenaires.</p>
-            <span class="card-link-hint">Accéder au portail ↗</span>
-          </a>
-
-        </div>
-      </section>
-
-      <footer class="hub-footer">
-        <span>Le Labyrinthe En-Champ-Thé · Plantation biologique depuis 2005</span>
-        <span>Brand Station interne</span>
-      </footer>
-
     </div>
-  </div>
 
-  <script>
-    const MOT_DE_PASSE = 'labyrinthe2026';
-    const AUTH_KEY = 'brand_station_authenticated';
+    <script>
+        // --- CONFIGURATION ---
+        const MOT_DE_PASSE = 'labyrinthe2026';
+        const AUTH_KEY = 'brand_station_authenticated';
 
-    function verifierAcces() {
-      if (localStorage.getItem(AUTH_KEY) === 'true') {
-        document.getElementById('login-overlay').style.display = 'none';
-        document.getElementById('main-content').style.display = 'flex';
-      }
-    }
+        function verifierAcces() {
+            const isAuth = localStorage.getItem(AUTH_KEY);
+            if (isAuth === 'true') {
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+            }
+        }
 
-    function verifierMotDePasse(e) {
-      e.preventDefault();
-      const input = document.getElementById('password-input').value;
-      const errorElement = document.getElementById('login-error');
+        function verifierMotDePasse(e) {
+            e.preventDefault();
+            const input = document.getElementById('password-input').value;
+            const errorElement = document.getElementById('login-error');
 
-      if (input === MOT_DE_PASSE) {
-        localStorage.setItem(AUTH_KEY, 'true');
-        document.getElementById('login-overlay').style.display = 'none';
-        document.getElementById('main-content').style.display = 'flex';
-      } else {
-        errorElement.style.display = 'block';
-      }
-    }
+            if (input === MOT_DE_PASSE) {
+                localStorage.setItem(AUTH_KEY, 'true');
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+            } else {
+                errorElement.style.display = 'block';
+            }
+        }
 
-    function deconnexion() {
-      localStorage.removeItem(AUTH_KEY);
-      location.reload();
-    }
-
-    verifierAcces();
-  </script>
+        verifierAcces();
+    </script>
 </body>
 </html>
