@@ -452,20 +452,15 @@
     }
 
     .sig-quote {
-      background: rgba(255, 255, 255, 0.08);
-      border-left: 3px solid var(--gold);
-      padding: 0.75rem 1.1rem;
+      background: rgba(162, 142, 91, 0.22);
+      border-left: 4px solid var(--gold);
+      padding: 0.85rem 1.15rem;
       border-radius: 0 8px 8px 0;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-style: italic;
-      color: var(--white);
-    }
-
-    .sig-quote.primary {
-      background: rgba(162, 142, 91, 0.22);
-      border-left-width: 4px;
       font-weight: 600;
+      color: var(--white);
     }
 
     footer {
@@ -538,7 +533,7 @@
     <section id="logos">
       <div class="section-header">
         <h2>01. Logotypes & Déclinaisons</h2>
-        <span>Téléchargement haute définition (PNG) ou pack vectoriel complet (SVG)</span>
+        <span>Aperçu haute définition (PNG) ou téléchargement du pack vectoriel (SVG)</span>
       </div>
 
       <div class="logo-grid" id="logo-container"></div>
@@ -648,10 +643,8 @@
           <p>Accroches officielles recommandées pour les supports presse, vitrines partenaires et communications digitales.</p>
         </div>
         <div class="sig-list">
-          <div class="sig-quote primary">« Découvrez le thé de l’arbre à la tasse. »</div>
-          <div class="sig-quote primary">« Le goût de notre île, à chaque tasse. »</div>
-          <div class="sig-quote">« Perdez-vous dans le thé. »</div>
-          <div class="sig-quote">« Depuis 2005, nous faisons revivre le thé de Grand-Coude. »</div>
+          <div class="sig-quote">« Découvrez le thé de l’arbre à la tasse. »</div>
+          <div class="sig-quote">« Le goût de notre île, à chaque tasse. »</div>
         </div>
       </div>
     </section>
@@ -671,32 +664,29 @@
         title: "Version Principale — Noir sur Blanc",
         desc: "Usage standard : documents officiels, presse, partenariats et fonds clairs.",
         pngUrl: "https://enchampthe.com/wp-content/uploads/2026/12/1-scaled.png",
-        bg: "#ffffff",
-        outName: "Labyrinthe-En-Champ-The-Logo-Noir.png"
+        bg: "#ffffff"
       },
       {
         title: "Version Inversée — Blanc sur Vert Forêt",
         desc: "Signature digitale principale : site web, réseaux sociaux et signalétique.",
         pngUrl: "https://enchampthe.com/wp-content/uploads/2026/12/2-scaled.png",
-        bg: "#2d492b",
-        outName: "Labyrinthe-En-Champ-The-Logo-Vert-Foret.png"
+        bg: "#2d492b"
       },
       {
         title: "Version Terroir — Or sur Fond Lin",
         desc: "Édition prestige, univers Grand Cru, papeterie et coffrets.",
         pngUrl: "https://enchampthe.com/wp-content/uploads/2026/12/3-scaled.png",
-        bg: "#f1efe9",
-        outName: "Labyrinthe-En-Champ-The-Logo-Or-Lin.png"
+        bg: "#f1efe9"
       }
     ];
 
     const logoContainer = document.getElementById('logo-container');
-    logos.forEach((item, index) => {
+    logos.forEach(item => {
       const card = document.createElement('div');
       card.className = 'logo-card';
       card.innerHTML = `
         <div class="logo-preview" style="background-color: ${item.bg};">
-          <img id="logo-img-${index}" src="${item.pngUrl}" alt="${item.title}" crossorigin="anonymous">
+          <img src="${item.pngUrl}" alt="${item.title}">
         </div>
         <div class="logo-info">
           <div>
@@ -704,36 +694,13 @@
             <p>${item.desc}</p>
           </div>
           <div class="dl-actions">
-            <button class="btn-dl" onclick="downloadImageDirect('logo-img-${index}', '${item.pngUrl}', '${item.outName}')">⬇ PNG (HD)</button>
+            <a class="btn-dl" href="${item.pngUrl}" target="_blank" rel="noopener">↗ Voir PNG (HD)</a>
             <a class="btn-dl" href="${svgZipUrl}" download>⬇ Pack SVG (.ZIP)</a>
           </div>
         </div>
       `;
       logoContainer.appendChild(card);
     });
-
-    function downloadImageDirect(imgId, fallbackUrl, filename) {
-      const img = document.getElementById(imgId);
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth || 2000;
-        canvas.height = img.naturalHeight || 2000;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        canvas.toBlob(function(blob) {
-          const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = blobUrl;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(blobUrl);
-        }, 'image/png');
-      } catch (e) {
-        window.location.href = svgZipUrl;
-      }
-    }
 
     const brandColors = [
       {
