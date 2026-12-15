@@ -31,7 +31,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, .serif {
+    h1, h2, h3.serif, .serif {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
     }
@@ -119,11 +119,30 @@
     .hero h1 em { font-style: italic; color: var(--sand); }
 
     .hero p {
-      max-width: 650px;
-      margin: 0 auto;
+      max-width: 670px;
+      margin: 0 auto 1.75rem auto;
       font-size: 1rem;
-      opacity: 0.9;
+      opacity: 0.92;
       font-weight: 300;
+    }
+
+    .btn-hero-zip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .btn-hero-zip:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     main {
@@ -169,12 +188,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.75rem;
+      padding: 1.5rem;
     }
 
     .logo-preview img {
-      max-width: 185px;
-      max-height: 185px;
+      max-width: 190px;
+      max-height: 190px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -304,20 +323,102 @@
     .typo-sample { font-size: 2.4rem; margin: 1.15rem 0; color: var(--forest); line-height: 1.18; }
     .typo-details { font-size: 0.88rem; color: #4a4742; border-top: 1px solid var(--border); padding-top: 1rem; }
 
-    /* Univers & Ton de marque */
-    .identity-box {
+    /* Philosophie & Identité éditoriale */
+    .philosophy-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .philo-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2.25rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2rem;
+      padding: 2rem;
     }
 
-    .identity-col h3 { font-size: 1.45rem; color: var(--forest); margin-bottom: 0.65rem; }
-    .identity-col p, .identity-col li { font-size: 0.9rem; color: #4a4742; }
-    .identity-col ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .philo-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .philo-card p {
+      font-size: 0.9rem;
+      color: #4a4742;
+      margin-bottom: 0.75rem;
+    }
+
+    .philo-card p:last-child { margin-bottom: 0; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .value-pill {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .value-pill strong {
+      display: block;
+      color: var(--forest);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .value-pill span {
+      font-size: 0.84rem;
+      color: #5c5852;
+      display: block;
+    }
+
+    .signatures-bar {
+      background: var(--forest);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .signatures-bar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--sand);
+      margin-bottom: 0.35rem;
+    }
+
+    .signatures-bar p {
+      font-size: 0.86rem;
+      opacity: 0.88;
+    }
+
+    .sig-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .sig-quote {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 0.65rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--white);
+    }
 
     footer {
       text-align: center;
@@ -344,10 +445,10 @@
     #toast.show { opacity: 1; }
 
     @media print {
-      header.topbar, .dl-actions, #toast { display: none !important; }
+      header.topbar, .dl-actions, .btn-hero-zip, #toast { display: none !important; }
       body { background: #fff; }
       .hero { padding: 3rem 1.5rem; }
-      .hero, .swatch, .logo-preview { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero, .swatch, .logo-preview, .signatures-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       section { page-break-inside: avoid; margin-bottom: 3rem; }
     }
   </style>
@@ -360,7 +461,7 @@
       <a href="#logos">Logotypes</a>
       <a href="#couleurs">Couleurs</a>
       <a href="#typographie">Typographie</a>
-      <a href="#identite">Univers & Ton</a>
+      <a href="#philosophie">Philosophie & Ton</a>
       <button class="btn-pdf" onclick="window.print()">Exporter en PDF</button>
     </nav>
   </header>
@@ -368,7 +469,8 @@
   <section class="hero">
     <span class="eyebrow">Grand-Coude · Saint-Joseph · La Réunion (974)</span>
     <h1>Kit de Marque & <em>Charte Graphique</em></h1>
-    <p>Référentiel officiel du Labyrinthe En-Champ-Thé — Premier producteur de thé biologique en France. Ressources graphiques, palette officielle et règles éditoriales à destination des partenaires, médias et prestataires.</p>
+    <p>Référentiel officiel du Labyrinthe En-Champ-Thé — Seul labyrinthe planté de théiers de France. Ressources graphiques, palette officielle et plateforme de marque à destination des partenaires, médias et prestataires.</p>
+    <a class="btn-hero-zip" href="https://enchampthe.com/wp-content/uploads/2026/12/logo-enchampthe-svg.zip" download>⬇ Télécharger le pack complet des logos vectoriels (.ZIP / SVG)</a>
   </section>
 
   <main>
@@ -376,7 +478,7 @@
     <section id="logos">
       <div class="section-header">
         <h2>01. Logotypes & Déclinaisons</h2>
-        <span>Téléchargement direct en format vectoriel (SVG) ou haute définition (PNG 2000px)</span>
+        <span>Téléchargement haute définition (PNG) ou pack vectoriel complet (SVG)</span>
       </div>
 
       <div class="logo-grid" id="logo-container"></div>
@@ -436,28 +538,59 @@
       </div>
     </section>
 
-    <!-- 04. UNIVERS & TON -->
-    <section id="identite">
+    <!-- 04. PHILOSOPHIE & PLATEFORME DE MARQUE -->
+    <section id="philosophie">
       <div class="section-header">
-        <h2>04. Univers & Positionnement</h2>
-        <span>Repères éditoriaux pour toute communication externe</span>
+        <h2>04. Philosophie & Plateforme de Marque</h2>
+        <span>Identité, engagements et repères éditoriaux</span>
       </div>
-      <div class="identity-box">
-        <div class="identity-col">
-          <h3>Signature & Ancrage</h3>
-          <p>Situé à <strong>1 100 mètres d'altitude à Grand-Coude</strong> (Saint-Joseph, La Réunion), Le Labyrinthe En-Champ-Thé associe agriculture biologique de montagne, savoir-faire artisanal depuis 2005 et immersion agritouristique familiale.</p>
+
+      <div class="philosophy-top">
+        <div class="philo-card">
+          <h3>Identité & Mission</h3>
+          <p>Domaine familial de thé et de géranium rosat situé à <strong>Grand-Coude (Saint-Joseph, La Réunion)</strong>, à 1 100 m d'altitude sur un terroir volcanique. Fondé en 2005 par Johny et Emmanuelle Guichard, c'est le seul labyrinthe planté de théiers de France.</p>
+          <p><strong>Mission :</strong> Faire revivre le thé de Grand-Coude — une forêt de théiers dormante depuis 1972 ramenée à la vie — et perpétuer un patrimoine agricole vivant reconnu par un certificat d'honneur de l'association <em>UNESCO Communauté</em> (mars 2025).</p>
         </div>
-        <div class="identity-col">
-          <h3>Ton de voix</h3>
-          <ul>
-            <li><strong>Authentique & chaleureux :</strong> accueil familial, transmission passionnée, pédagogie accessible.</li>
-            <li><strong>Sensoriel & soigné :</strong> mise en valeur du geste artisanal, des arômes et du terroir volcanique.</li>
-            <li><strong>Sobre & naturel :</strong> jamais de discours commercial agressif ni de visuels surchargés.</li>
-          </ul>
+
+        <div class="philo-card">
+          <h3>Vision & Promesse</h3>
+          <p><strong>Vision :</strong> Montrer le thé « de l'arbre à la tasse » et le faire redécouvrir à un large public à travers un thé 100 % français d'exception.</p>
+          <p><strong>Promesse :</strong> Un voyage guidé du champ à la tasse, entre nature préservée et saveurs péi : visite commentée, jeu de piste familial (<em>Le Zarlor Vivant</em>), dégustation et boutique artisanale (thés blanc, vert et noir, infusions, hydrolats, confitures, sirops et pâtisseries).</p>
         </div>
-        <div class="identity-col">
-          <h3>Direction photographique</h3>
-          <p>Privilégier la lumière naturelle des Hauts, les textures végétales (brume, feuilles de théier, géranium rosat), les gestes de cueillette et de transformation, ainsi que les moments de partage autour de la dégustation.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-pill">
+          <strong>Respect de la terre</strong>
+          <span>Culture sans pesticides ni engrais chimiques, certifiée bio Ecocert et labellisée Esprit Parc National.</span>
+        </div>
+        <div class="value-pill">
+          <strong>Transparence</strong>
+          <span>La qualité commence dans le sol et se révèle par la transparence des méthodes, par conviction avant tout.</span>
+        </div>
+        <div class="value-pill">
+          <strong>Excellence reconnue</strong>
+          <span>6 médailles en 3 ans au concours international <em>Teas of the World</em> (AVPA Paris) et label « Thé de France » 2026.</span>
+        </div>
+        <div class="value-pill">
+          <strong>Ancrage créole & péi</strong>
+          <span>Valorisation des saveurs réunionnaises (géranium rosat, vanille, bissap, gingembre, passion, ananas).</span>
+        </div>
+        <div class="value-pill">
+          <strong>Transmission & Ton</strong>
+          <span>Un ton chaleureux, familial, authentique, pédagogue et ludique porté par des guides passionnés.</span>
+        </div>
+      </div>
+
+      <div class="signatures-bar">
+        <div>
+          <h3>Signatures & Accroches</h3>
+          <p>Formulations recommandées pour les supports presse, vitrines partenaires et communications digitales.</p>
+        </div>
+        <div class="sig-list">
+          <div class="sig-quote">« Le thé, de l'arbre à la tasse. »</div>
+          <div class="sig-quote">« Perdez-vous dans le thé. »</div>
+          <div class="sig-quote">« Depuis 2005, nous faisons revivre le thé de Grand-Coude. »</div>
         </div>
       </div>
     </section>
@@ -470,27 +603,29 @@
   <div id="toast">Code copié dans le presse-papiers !</div>
 
   <script>
+    const svgZipUrl = "https://enchampthe.com/wp-content/uploads/2026/12/logo-enchampthe-svg.zip";
+
     const logos = [
       {
         title: "Version Principale — Noir sur Blanc",
         desc: "Usage standard : documents officiels, presse, partenariats et fonds clairs.",
-        file: "1_2.svg",
+        pngUrl: "https://enchampthe.com/wp-content/uploads/2026/12/1-scaled.png",
         bg: "#ffffff",
-        outName: "Labyrinthe-En-Champ-The-Logo-Noir"
+        outName: "Labyrinthe-En-Champ-The-Logo-Noir.png"
       },
       {
         title: "Version Inversée — Blanc sur Vert Forêt",
         desc: "Signature digitale principale : site web, réseaux sociaux et signalétique.",
-        file: "2_2.svg",
+        pngUrl: "https://enchampthe.com/wp-content/uploads/2026/12/2-scaled.png",
         bg: "#2d492b",
-        outName: "Labyrinthe-En-Champ-The-Logo-Vert-Foret"
+        outName: "Labyrinthe-En-Champ-The-Logo-Vert-Foret.png"
       },
       {
         title: "Version Terroir — Or sur Fond Lin",
         desc: "Édition prestige, univers Grand Cru, papeterie et coffrets.",
-        file: "3.svg",
+        pngUrl: "https://enchampthe.com/wp-content/uploads/2026/12/3-scaled.png",
         bg: "#f1efe9",
-        outName: "Labyrinthe-En-Champ-The-Logo-Or-Lin"
+        outName: "Labyrinthe-En-Champ-The-Logo-Or-Lin.png"
       }
     ];
 
@@ -500,7 +635,7 @@
       card.className = 'logo-card';
       card.innerHTML = `
         <div class="logo-preview" style="background-color: ${item.bg};">
-          <img src="${item.file}" alt="${item.title}">
+          <img src="${item.pngUrl}" alt="${item.title}">
         </div>
         <div class="logo-info">
           <div>
@@ -508,33 +643,29 @@
             <p>${item.desc}</p>
           </div>
           <div class="dl-actions">
-            <a class="btn-dl" href="${item.file}" download="${item.outName}.svg">⬇ SVG (Vectoriel)</a>
-            <button class="btn-dl" onclick="exportPngFromSvg('${item.file}', '${item.outName}.png')">⬇ PNG (HD)</button>
+            <button class="btn-dl" onclick="forceDownload('${item.pngUrl}', '${item.outName}')">⬇ PNG (HD)</button>
+            <a class="btn-dl" href="${svgZipUrl}" download>⬇ Pack SVG (.ZIP)</a>
           </div>
         </div>
       `;
       logoContainer.appendChild(card);
     });
 
-    function exportPngFromSvg(svgUrl, pngFilename) {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 2000;
-        canvas.height = 2000;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, 2000, 2000);
-        canvas.toBlob(blob => {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = pngFilename;
-          a.click();
-          URL.revokeObjectURL(url);
-        }, 'image/png');
-      };
-      img.src = svgUrl;
+    async function forceDownload(url, filename) {
+      try {
+        const response = await fetch(url);
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      } catch (e) {
+        window.open(url, '_blank');
+      }
     }
 
     const brandColors = [
